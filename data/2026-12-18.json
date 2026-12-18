@@ -28,7 +28,8 @@
       ],
       "what": "OpenAI reports it beats Claude Fable 5.2 and Gemini 4 Neon on Terminal-Bench 4.1 at a tenth of Fable's cost per task (vendor claim). API is 25% faster; it understands audio and video directly.",
       "do": "Try it in the Copilot model picker on a real task and compare against your current default.",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "icon": "🚀"
     },
     {
       "impact": "Security",
@@ -38,7 +39,8 @@
       ],
       "what": "Anthropic and OpenAI separately found weaknesses in some internet cryptography while testing unreleased models. Not an immediate public threat; NIST post-quantum standards are unaffected. Both are moving their own systems in H1 2027.",
       "do": "No emergency fix needed. Inventory the cryptography your services depend on and plan the move to post-quantum standards, following the US government (NSA/CISA) guidance.",
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "icon": "🔐"
     }
   ],
   "followup": [
@@ -80,7 +82,37 @@
       "title": "7 models retired in Copilot",
       "what": "Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6 (Dec 14); Kimi K3 and MAI-Code-1.1-Flash cloud (Dec 18).",
       "do": "Update pinned model names: Fable 5.2, Haiku 5.5, Gemini 4 Hydrogen, Gemini 4 Carbon, Grok 4.7.",
-      "url": "https://github.blog/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+      "url": "https://github.blog/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+      "swaps": [
+        [
+          "Claude Fable 5",
+          "Fable 5.2"
+        ],
+        [
+          "Claude Haiku 4.5",
+          "Haiku 5.5"
+        ],
+        [
+          "Gemini 3.8 Flash",
+          "Gemini 4 Hydrogen"
+        ],
+        [
+          "Gemini 4 Argon",
+          "Gemini 4 Carbon"
+        ],
+        [
+          "Grok 4.6",
+          "Grok 4.7"
+        ],
+        [
+          "Kimi K3",
+          "a supported model"
+        ],
+        [
+          "MAI-Code-1.1-Flash (cloud)",
+          "latest MAI Code Flash"
+        ]
+      ]
     },
     {
       "vendor": "GitHub Copilot",
@@ -88,7 +120,13 @@
       "title": "Targeted org model rules removed (admins)",
       "what": "GitHub will migrate remaining rules to per-organization model settings and remove the feature.",
       "do": "Admins: move to org/enterprise model settings and delete rules before Jan 12.",
-      "url": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+      "url": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+      "swaps": [
+        [
+          "Targeted org model rules",
+          "Org / enterprise model settings"
+        ]
+      ]
     },
     {
       "vendor": "VS Code",
@@ -96,18 +134,25 @@
       "title": "Copilot Local harness removed",
       "what": "Deprecated in VS Code 1.146; the Copilot harness is the default since 1.143 and gets all new features.",
       "do": "Start agent sessions with Session Target = Copilot.",
-      "url": "https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027/"
+      "url": "https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027/",
+      "swaps": [
+        [
+          "Local harness",
+          "Copilot harness"
+        ]
+      ]
     }
   ],
   "features": [
     {
       "tool": "GitHub Copilot",
       "status": "Preview",
-      "title": "MCP Apps: interactive diagrams and dashboards in chat",
+      "title": "MCP Apps: diagrams & dashboards in chat",
       "what": "MCP tools can return interactive apps (charts, dashboards, forms) you use in the conversation or the side panel.",
       "where": "GitHub Copilot app",
       "try": "Architecture: connect the Excalidraw MCP server to open an interactive architecture diagram without leaving the chat.",
-      "url": "https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
+      "url": "https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+      "icon": "🧩"
     },
     {
       "tool": "GitHub Copilot",
@@ -116,34 +161,38 @@
       "what": "The model writes a short sandboxed JS program to chain tool calls, loop and filter, returning only the result. Off by default; permissions still apply.",
       "where": "Copilot CLI, Copilot app, VS Code, Copilot SDK",
       "try": "Dev: multi-step lookups across many files or issues with less context noise and fewer tokens.",
-      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "icon": "⚙️"
     },
     {
       "tool": "GitHub Copilot",
       "status": "Available",
-      "title": "Computer use in cloud sessions",
+      "title": "Copilot tests your app in the cloud",
       "what": "Copilot can drive desktop apps and a browser in its cloud sandbox and share screenshots or videos.",
       "where": "Copilot app, VS Code, github.com, GitHub Mobile",
       "try": "Dev: ask Copilot to run, test and debug your app in the cloud and show you how a change looks.",
-      "url": "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+      "url": "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+      "icon": "🖥️"
     },
     {
       "tool": "GitHub Copilot",
       "status": "Available",
-      "title": "Agent Merge fixes review comments and alerts",
+      "title": "Agent Merge fixes PR feedback",
       "what": "In the cloud, Agent Merge now addresses Copilot and human review feedback and code scanning alerts; can be enabled for every PR via policies.",
       "where": "Cloud, Copilot app, VS Code",
       "try": "Dev: let Copilot clear review comments and failing checks so PRs merge faster.",
-      "url": "https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
+      "url": "https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+      "icon": "🔀"
     },
     {
       "tool": "Claude",
       "status": "Available",
-      "title": "Fable 5.2 as Advisor or Orchestrator",
+      "title": "Fable 5.2 as Advisor / Orchestrator",
       "what": "Haiku, Sonnet or Opus can consult Fable 5.2 on harder problems (Advisor), or Fable can delegate simpler tasks to smaller models (Orchestrator). Anthropic keeps Opus 5.5 as the everyday default.",
       "where": "Claude Code (Advisor), Claude Platform managed agents (Orchestrator)",
       "try": "Architecture: keep Opus 5.5 day to day and bring in Fable for hard design or migration problems; Fable costs $8 / $40 per M tokens.",
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "icon": "🧠"
     }
   ]
 }
