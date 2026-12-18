@@ -4,7 +4,7 @@ from datetime import date
 
 ROOT = pathlib.Path(__file__).parent
 DATA, SITE = ROOT / "data", ROOT / "docs"
-IMPACT = {"Breaking": "#ff5d6c", "Deadline": "#ffb547", "Daily work": "#3ddc97", "Act soon": "#b18cff"}
+IMPACT = {"Breaking": "#ff5d6c", "Deadline": "#ffb547", "Daily work": "#3ddc97", "Act soon": "#b18cff", "New model": "#6aa8ff", "Security": "#b18cff"}
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -14,8 +14,17 @@ def fmt(d):
 
 def render(brief, days, prefix):
     d = brief["date"]
-    major, fu, dl = brief["major"], brief["followup"], brief.get("deadlines", [])
-    breaking = sum(m["impact"] in ("Breaking", "Deadline") for m in major)
+    major, fu, dl = brief.get("major", []), brief["followup"], brief.get("deadlines", [])
+    brk, feats = brief.get("breaking", []), brief.get("features", [])
+    brk_html = "".join(
+        f'''<li><span class="vend">{e(b["vendor"])}</span><span class="when">{e(b["when"])}</span><b>{e(b["title"])}</b>
+<div>{e(b["what"])} <span class="sw">→ {e(b["do"])}</span> <a href="{e(b["url"])}" target="_blank" rel="noopener">Source</a></div></li>''' for b in brk
+    ) or '<li class="none">No breaking changes today.</li>'
+    feat_html = "".join(
+        f'''<article class="card feat" style="animation-delay:{.2 + i * .07:.2f}s">
+<div class="top"><span class="fbadge {"ga" if f["status"] != "Preview" else ""}">{e(f["status"])}</span><span class="tool">{e(f["tool"])}</span></div>
+<h3>{e(f["title"])}</h3><p>{e(f["what"])}</p><p class="sub small">Where: {e(f["where"])}</p>
+<p class="do"><b>Try it for:</b> {e(f["try"])}</p><a href="{e(f["url"])}" target="_blank" rel="noopener">Source →</a></article>''' for i, f in enumerate(feats))
     cards = "".join(
         f'''<article class="card major" style="--c:{IMPACT.get(m["impact"], "#6aa8ff")};animation-delay:{.15 + i * .08:.2f}s">
 <div class="top"><span class="badge">{e(m["impact"])}</span>{"".join(f'<span class="tool">{e(t)}</span>' for t in m.get("tools", []))}</div>
@@ -51,18 +60,27 @@ li{{padding:7px 0;border-bottom:1px solid var(--ln)}}.cat{{display:inline-block;
 svg text{{fill:var(--mu);font-size:11px}}.dot{{cursor:pointer;transition:r .3s}}.dot:hover{{r:9}}
 #tip{{position:fixed;pointer-events:none;background:#000c;padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;max-width:260px}}
 footer{{margin-top:30px;color:var(--mu);font-size:12px}}
+.brk{{border:1px solid #ff5d6c66;border-left:4px solid #ff5d6c;margin-top:20px}}.brk h2{{margin:0 0 4px;color:#ff8a95}}
+.brk li{{padding:9px 0}}.brk li div{{color:var(--mu);margin-top:3px}}.brk .none{{color:var(--mu)}}
+.vend{{background:#ff5d6c22;color:#ff8a95;font-size:12px;padding:1px 8px;border-radius:99px;margin-right:6px}}.when{{color:#ffb547;font-size:12px;margin-right:8px}}.sw{{color:var(--tx)}}
+.pulse{{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5d6c;margin-right:8px;animation:pl 1.6s infinite}}@keyframes pl{{0%{{box-shadow:0 0 0 0 #ff5d6c99}}100%{{box-shadow:0 0 0 12px #ff5d6c00}}}}
+.feats{{border:1px solid #3ddc9755;border-radius:16px;padding:16px;margin-top:22px;background:linear-gradient(180deg,#3ddc970d,transparent)}}.feats h2{{margin:0 0 12px;color:#7ff0c0}}
+.feat{{border-top:3px solid #3ddc97}}.feat h3{{margin:8px 0;font-size:16px}}.feat p{{margin:6px 0}}.small{{font-size:13px}}
+.fbadge{{background:#ffb547;color:#0b1020;font-weight:700;font-size:12px;padding:2px 8px;border-radius:99px;margin-right:6px}}.fbadge.ga{{background:#3ddc97}}
 @media(max-width:760px){{.glance{{grid-template-columns:repeat(3,1fr)}}.tl{{grid-column:1/-1}}}}
 @media print{{.card{{opacity:1;animation:none}}details{{display:block}}.btn{{display:none}}}}
 </style></head><body><div class="wrap">
 <header><div><div class="sub">AI Brief for engineers · {fmt(d)}</div><h1>{e(brief["headline"])}</h1></div>
 <button class="btn" id="share">Copy link</button></header>
+<section class="card brk" style="animation-delay:0s"><h2><span class="pulse"></span>Breaking changes ({len(brk)})</h2><ul>{brk_html}</ul></section>
+<section class="feats"><h2>New for Copilot &amp; Claude: useful for dev and architecture</h2><div class="grid">{feat_html or '<p class="sub">Nothing new for Copilot or Claude today.</p>'}</div></section>
 <section class="glance">
-<div class="card kpi" style="animation-delay:0s"><div class="n" data-n="{len(major)}">0</div><div class="l">Major items</div></div>
-<div class="card kpi" style="animation-delay:.05s"><div class="n" data-n="{breaking}">0</div><div class="l">Breaking / deadlines</div></div>
-<div class="card kpi" style="animation-delay:.1s"><div class="n" data-n="{len(fu)}">0</div><div class="l">Follow up</div></div>
-<div class="card tl" style="animation-delay:.15s"><div class="l sub" style="font-size:13px">Deadlines (hover a dot)</div><svg id="tl" width="100%" height="70"></svg></div>
+<div class="card kpi" style="animation-delay:.1s"><div class="n" data-n="{len(brk)}">0</div><div class="l">Breaking changes</div></div>
+<div class="card kpi" style="animation-delay:.15s"><div class="n" data-n="{len(feats)}">0</div><div class="l">Copilot &amp; Claude features</div></div>
+<div class="card kpi" style="animation-delay:.2s"><div class="n" data-n="{len(fu)}">0</div><div class="l">Follow up</div></div>
+<div class="card tl" style="animation-delay:.25s"><div class="l sub" style="font-size:13px">Deadlines (hover a dot)</div><svg id="tl" width="100%" height="70"></svg></div>
 </section>
-<h2>Major: what changes your day</h2><section class="grid">{cards}</section>
+{f'<h2>Other notable</h2><section class="grid">{cards}</section>' if major else ''}
 <details><summary>Follow up ({len(fu)}): previews, research and admin news</summary><div id="chips">{chips}</div><ul id="fu">{fus}</ul></details>
 <h2>Archive</h2><div class="arch">{arch}</div>
 <footer>Every item is checked against its linked source. Vendor benchmark numbers are vendor claims. Generated with GitHub Copilot.</footer>
