@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-18",
+  "headline": "Model retirements hit Copilot today, and two new frontier models are now available.",
+  "deadlines": [
+    {"d": "2026-12-14", "t": "Copilot model retirements (Fable 5, Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6)"},
+    {"d": "2026-12-18", "t": "Kimi K3 and MAI-Code-1.1-Flash (cloud) retired in Copilot"},
+    {"d": "2027-01-12", "t": "Targeted org model rules removed (Copilot admins)"},
+    {"d": "2027-02-01", "t": "VS Code Local harness removed (February 2027)"}
+  ],
+  "major": [
+    {
+      "impact": "Breaking",
+      "title": "Copilot retired seven models (Dec 14 and today)",
+      "tools": ["GitHub Copilot", "Claude"],
+      "what": "Retired Dec 14: Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6. Retired today: Kimi K3 and the MAI-Code-1.1-Flash cloud model (the local model stays).",
+      "do": "Replace pinned model names in settings, agents and automations: Fable 5 → Fable 5.2, Haiku 4.5 → Haiku 5.5, Gemini 3.8 Flash → Gemini 4 Hydrogen, Gemini 4 Argon → Gemini 4 Carbon, Grok 4.6 → Grok 4.7.",
+      "url": "https://github.blog/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+    },
+    {
+      "impact": "Deadline",
+      "title": "VS Code's Local harness goes away in February 2027",
+      "tools": ["GitHub Copilot"],
+      "what": "Deprecated in VS Code 1.146. The Microsoft Copilot harness has been the default for new sessions since 1.143, and new features only land there.",
+      "do": "Start new VS Code agent sessions with Session Target = Copilot. Files stay on your machine.",
+      "url": "https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027/"
+    },
+    {
+      "impact": "Daily work",
+      "title": "GPT-6.3 Astra: OpenAI's new flagship, now in Copilot",
+      "tools": ["GitHub Copilot"],
+      "what": "OpenAI reports it beats Claude Fable 5.2 and Gemini 4 Neon on Terminal-Bench 4.1 at a tenth of Fable's cost per task (vendor claim). API is 25% faster; it understands audio and video directly.",
+      "do": "Try it in the Copilot model picker on a real task and compare against your current default.",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "impact": "Daily work",
+      "title": "Claude Fable 5.2 is the new top tier, but Opus 5.5 stays the default",
+      "tools": ["Claude", "GitHub Copilot"],
+      "what": "Anthropic's most capable model, at $8 / $40 per million input/output tokens (fast mode $16 / $80). Anthropic recommends starting with Opus 5.5 and moving up to Fable only for the hardest work.",
+      "do": "Keep Opus 5.5 for everyday work. Use Fable 5.2 for large migrations or stubborn bugs, and watch the cost.",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    {
+      "impact": "Act soon",
+      "title": "AI found weaknesses in today's cryptography",
+      "tools": ["Security"],
+      "what": "Anthropic and OpenAI separately found weaknesses in some internet cryptography while testing unreleased models. Not an immediate public threat; NIST post-quantum standards are unaffected. Both are moving their own systems in H1 2027.",
+      "do": "Start listing where your services use RSA/ECC-based crypto and plan the move to post-quantum standards.",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    }
+  ],
+  "followup": [
+    {"cat": "Preview", "title": "Programmatic tool calling: the model writes a small program to chain tool calls (opt-in)", "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"},
+    {"cat": "Preview", "title": "Decision models: fast yes/no and multiple-choice answers with probabilities (SDK and CLI)", "url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"},
+    {"cat": "Preview", "title": "MCP Apps: MCP tools can show interactive charts and forms in the Copilot app", "url": "https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"},
+    {"cat": "Copilot", "title": "Computer use in cloud sessions: Copilot can drive apps and a browser in its sandbox", "url": "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"},
+    {"cat": "Copilot", "title": "Agent Merge can now fix review comments and code scanning alerts, and be enabled org-wide", "url": "https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"},
+    {"cat": "Copilot", "title": "Customize Copilot cloud sessions with your dotfiles", "url": "https://github.blog/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"},
+    {"cat": "Copilot", "title": "On-demand secret scanning now works in VS Code Chat", "url": "https://github.blog/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/"},
+    {"cat": "Admin", "title": "Targeted org model rules close Jan 12, 2027; migrate to org/enterprise model settings", "url": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"},
+    {"cat": "Security", "title": "OpenAI: AI can make hard-to-exploit bugs reliably exploitable (NGINX HTTP/2 study)", "url": "https://openai.com/index/dynamic-weird-machine-programming/"},
+    {"cat": "Research", "title": "Anthropic updates its risk report on misalignment and automated AI R&D", "url": "https://www.anthropic.com/news/risk-report-updates"},
+    {"cat": "Research", "title": "Claude Conjectures: open catalog of AI-found biology hypotheses, up to $100M in grants", "url": "https://www.anthropic.com/conjectures"}
+  ]
+}
