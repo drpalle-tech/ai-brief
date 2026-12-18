@@ -42,10 +42,10 @@
     },
     {
       "impact": "Act soon",
-      "title": "AI found weaknesses in today's cryptography",
+      "title": "Anthropic and OpenAI urge a faster move to post-quantum crypto",
       "tools": ["Security"],
       "what": "Anthropic and OpenAI separately found weaknesses in some internet cryptography while testing unreleased models. Not an immediate public threat; NIST post-quantum standards are unaffected. Both are moving their own systems in H1 2027.",
-      "do": "Start listing where your services use RSA/ECC-based crypto and plan the move to post-quantum standards.",
+      "do": "No emergency fix needed. Inventory the cryptography your services depend on and plan the move to post-quantum standards, following the US government (NSA/CISA) guidance.",
       "url": "https://www.anthropic.com/news/joint-statement-cryptography"
     }
   ],
