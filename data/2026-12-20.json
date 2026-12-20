@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-20",
+  "headline": "Check Claude proxy and TLS compatibility; Gemini Helium is rolling out in Copilot.",
+  "breaking": [
+    {
+      "vendor": "Anthropic",
+      "when": "Announced Dec 18",
+      "title": "Claude TLS certificates move to P-384",
+      "what": "Most clients need no changes, but TLS 1.2 clients or proxies without P-384 support and clients that pin certificates may be affected.",
+      "do": "Enable TLS 1.3 or P-384 on affected clients, and check certificate pins.",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-18-2026"
+    },
+    {
+      "vendor": "Claude Code",
+      "when": "v2.1.353",
+      "title": "Custom Claude Code proxy authentication changes",
+      "what": "With ANTHROPIC_AUTH_TOKEN and a custom ANTHROPIC_BASE_URL, only ANTHROPIC_API_KEY, apiKeyHelper or a custom header now sets x-api-key.",
+      "do": "If your proxy returns 401, configure one of those explicit key sources.",
+      "url": "https://code.claude.com/docs/en/changelog#:~:text=Changed%20x-api-key"
+    },
+    {
+      "vendor": "Claude Code on the web",
+      "when": "Jan 4, 2027 or later",
+      "title": "Legacy SSH support ends in cloud sessions",
+      "what": "Cloud sessions are dropping connections to servers that support only DSA or the original Diffie-Hellman.",
+      "do": "Update affected servers before January 4.",
+      "url": "https://code.claude.com/docs/en/changelog#:~:text=Deprecated%20connections%20from%20cloud%20sessions"
+    },
+    {
+      "vendor": "Amazon Bedrock",
+      "when": "Jan 8, 2027",
+      "title": "Claude Opus 4.1 retires on Bedrock",
+      "what": "AWS lists end of life in us-east-1, us-east-2 and us-west-2; Claude Code 2.1.353 now warns about it.",
+      "do": "Check pinned Opus 4.1 model IDs and migrate to an active Bedrock model.",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html#versions-for-legacy-and-eol-legacy"
+    }
+  ],
+  "features": [
+    {
+      "tool": "GitHub Copilot",
+      "status": "GA",
+      "icon": "\ud83d\udee0",
+      "title": "Gemini Helium rolls out in Copilot",
+      "where": "VS Code, Copilot CLI and app; eligible usage-based plans only",
+      "try": "Dev: Try a multistep coding task that needs several tool calls.",
+      "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+    },
+    {
+      "tool": "Claude",
+      "status": "GA",
+      "icon": "\ud83e\udde9",
+      "title": "MCP skills reach GA in Claude Code",
+      "where": "Claude Code 2.1.353",
+      "try": "Dev: Share a repeatable team workflow as a skill from a trusted MCP server.",
+      "url": "https://code.claude.com/docs/en/changelog#:~:text=Skills%20from%20MCP%20servers"
+    },
+    {
+      "tool": "Claude",
+      "status": "Preview",
+      "icon": "\ud83d\uddbc",
+      "title": "Claude MCP connector accepts tool images",
+      "where": "Claude API MCP connector (beta)",
+      "try": "Architecture: Have a connected MCP tool return a diagram or chart for Claude to analyze.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images"
+    }
+  ],
+  "major": [
+    {
+      "impact": "New model",
+      "icon": "\ud83c\udfa5",
+      "title": "OpenAI adds live video to GPT-Live-1.2",
+      "what": "The model can listen, speak and process live video simultaneously; developers can access this via the OpenAI API.",
+      "do": "Evaluate it if you're building a real-time assistant that needs camera input.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    }
+  ],
+  "followup": [
+    {
+      "cat": "Copilot",
+      "title": "GitHub confirms replacements for Dec 18 retirements: Kimi K3.1 Pro and MAI Code 2 Flash.",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+    },
+    {
+      "cat": "Admin",
+      "title": "Enterprises can now disable Copilot on GitHub Mobile without disabling it on GitHub.com.",
+      "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
+    },
+    {
+      "cat": "Engineering",
+      "title": "OpenAI explains the compiler and runtime behind ChatGPT's interactive answers.",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui/"
+    }
+  ],
+  "deadlines": [
+    {"d": "2026-12-14", "t": "Copilot model retirements (Fable 5, Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6)"},
+    {"d": "2026-12-18", "t": "Kimi K3 and MAI-Code-1.1-Flash (cloud) retired in Copilot"},
+    {"d": "2027-01-04", "t": "Claude Code cloud sessions start ending legacy SSH support on or after this date"},
+    {"d": "2027-01-08", "t": "Claude Opus 4.1 retires in three Amazon Bedrock regions"},
+    {"d": "2027-01-12", "t": "Targeted org model rules removed (Copilot admins)"},
+    {"d": "2027-02-01", "t": "VS Code Local harness removed (February 2027)"}
+  ]
+}
