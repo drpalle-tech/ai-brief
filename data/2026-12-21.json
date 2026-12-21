@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-21",
+  "headline": "Quiet day: no breaking changes or new features.",
+  "breaking": [],
+  "features": [],
+  "major": [],
+  "followup": [],
+  "deadlines": [
+    {
+      "d": "2026-12-14",
+      "t": "Copilot model retirements (Fable 5, Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6)"
+    },
+    {
+      "d": "2026-12-18",
+      "t": "Kimi K3 and MAI-Code-1.1-Flash (cloud) retired in Copilot"
+    },
+    {
+      "d": "2027-01-04",
+      "t": "Claude Code cloud sessions start ending legacy SSH support on or after this date"
+    },
+    {
+      "d": "2027-01-08",
+      "t": "Claude Opus 4.1 retires in three Amazon Bedrock regions"
+    },
+    {
+      "d": "2027-01-12",
+      "t": "Targeted org model rules removed (Copilot admins)"
+    },
+    {
+      "d": "2027-02-01",
+      "t": "VS Code Local harness removed (February 2027)"
+    }
+  ]
+}
