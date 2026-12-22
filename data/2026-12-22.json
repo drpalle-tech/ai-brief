@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-22",
+  "headline": "Claude Opus 5.6 and Sonnet 5.6 are out: check migration notes and Claude Code defaults before switching.",
+  "breaking": [
+    {
+      "vendor": "Anthropic",
+      "when": "Dec 21",
+      "title": "Claude 5.6 models can break 5.5 code",
+      "swaps": [["claude-opus-5-5", "claude-opus-5-6"], ["claude-sonnet-5-5", "claude-sonnet-5-6"]],
+      "what": "Code that edits a conversation's system prompt, tools or earlier messages can break; thinking summaries arrive after reasoning ends; structured outputs can stop with the new schema_enforcement_failed reason.",
+      "do": "Work through the migration checklist and handle schema_enforcement_failed before switching.",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026"
+    },
+    {
+      "vendor": "Claude Code",
+      "when": "v2.1.354",
+      "title": "Claude Code defaults move to 5.6 models",
+      "swaps": [["Opus 5.5 default", "Opus 5.6"], ["Sonnet 5.5 default", "Sonnet 5.6"]],
+      "what": "Opus 5.6 and Sonnet 5.6 become the default on most plans and providers; the default Opus requires data retention unless your org is confirmed for zero data retention, and Microsoft Foundry now defaults to Sonnet 5.6.",
+      "do": "Pin models with ANTHROPIC_DEFAULT_OPUS_MODEL / ANTHROPIC_DEFAULT_SONNET_MODEL if needed; on Foundry, deploy claude-sonnet-5-6.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    }
+  ],
+  "features": [
+    {
+      "tool": "GitHub Copilot",
+      "status": "GA",
+      "icon": "🧠",
+      "title": "Claude Opus 5.6 and Sonnet 5.6",
+      "where": "VS Code, Visual Studio, CLI, cloud agent, Copilot app, github.com, JetBrains and more; gradual rollout",
+      "try": "Dev: Try Sonnet 5.6 for everyday coding; Opus 5.6 needs admin enablement unless your org has ZDR.",
+      "url": "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+    },
+    {
+      "tool": "Claude",
+      "status": "Available",
+      "icon": "📎",
+      "title": "Claude Code sends files to connectors",
+      "where": "Claude Code terminal, VS Code and desktop app; Team/Enterprise owners must turn on File transfers",
+      "try": "Dev: Send a local file to a supported connector, or save files a connector offers.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "tool": "Claude",
+      "status": "Available",
+      "icon": "🛡️",
+      "title": "Ask before sandbox opens paths",
+      "where": "Claude Code (sandbox.filesystem.ask)",
+      "try": "Dev: Require approval before sandboxed commands can open selected paths.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "tool": "Claude",
+      "status": "Available",
+      "icon": "💸",
+      "title": "Code Review monthly spend limits",
+      "where": "Claude Code Review admin settings",
+      "try": "Architecture: Set per-repository monthly limits so one busy repository can't use the whole budget.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    }
+  ],
+  "major": [
+    {
+      "impact": "New model",
+      "icon": "🧪",
+      "title": "GPT-Ada in private preview in Copilot and Foundry",
+      "what": "OpenAI's GPT-Ada is built for complex, long-running coding work; GitHub and Microsoft Foundry are starting with select customers.",
+      "do": "Only relevant if your organization joins the private preview; contact your account team to express interest.",
+      "url": "https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+    },
+    {
+      "impact": "Security",
+      "icon": "🔐",
+      "title": "OpenAI introduces GPT-6.2 Cyber for Daybreak customers",
+      "what": "OpenAI says GPT-6.2 Cyber is its strongest model for finding exploits, patching related bugs and red-teaming patches; access is limited to select Daybreak Red customers.",
+      "do": "Security teams can request Daybreak access; vendor benchmark results are vendor claims.",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    }
+  ],
+  "followup": [
+    {"cat": "Claude", "title": "Claude usage limits increase up to 2x on eligible paid plans from Dec 21 to Jan 3.", "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"},
+    {"cat": "Research", "title": "Anthropic updated Claude's constitution.", "url": "https://www.anthropic.com/news/updating-claudes-constitution"},
+    {"cat": "Research", "title": "Anthropic published technical reports on its alignment training methods and evaluations.", "url": "https://www.anthropic.com/research/aligning-claude"},
+    {"cat": "Industry", "title": "OpenAI launched Voyager, an early-access program; GPT-Ada is its first model.", "url": "https://openai.com/index/voyager/"},
+    {"cat": "Research", "title": "Physicists describe GPT-Ada-assisted progress in two new preprints.", "url": "https://openai.com/index/gpt-ada-physics/"},
+    {"cat": "Admin", "title": "Claude Enterprise Admin API can read Claude Academy course enrollments.", "url": "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026"}
+  ],
+  "deadlines": [
+    {"d": "2026-12-18", "t": "Kimi K3 and MAI-Code-1.1-Flash (cloud) retired in Copilot"},
+    {"d": "2027-01-04", "t": "Claude Code cloud sessions start ending legacy SSH support on or after this date"},
+    {"d": "2027-01-08", "t": "Claude Opus 4.1 retires in three Amazon Bedrock regions"},
+    {"d": "2027-01-12", "t": "Targeted org model rules removed (Copilot admins)"},
+    {"d": "2027-02-01", "t": "VS Code Local harness removed (February 2027)"}
+  ]
+}
