@@ -71,8 +71,8 @@
     {
       "impact": "Security",
       "icon": "🔐",
-      "title": "OpenAI introduces GPT-6.2 Cyber for Daybreak customers",
-      "what": "OpenAI says GPT-6.2 Cyber is its strongest model for finding exploits, patching related bugs and red-teaming patches; access is limited to select Daybreak Red customers.",
+      "title": "GPT-6.2 Cyber for select Daybreak Red customers",
+      "what": "OpenAI says GPT-6.2 Cyber is its strongest model for finding exploits, patching related bugs and red-teaming patches; it is available to select Daybreak Red customers, including through Amazon Bedrock.",
       "do": "Security teams can request Daybreak access; vendor benchmark results are vendor claims.",
       "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
     }
