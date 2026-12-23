@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-23",
+  "headline": "Claude analytics integrations must accept null fields; Resumable Messages beta lets long Claude responses continue.",
+  "breaking": [
+    {
+      "vendor": "Anthropic",
+      "when": "Dec 22 (data from Nov 1)",
+      "title": "Claude usage reports can return null fields",
+      "what": "In the Usage and Cost Analytics API and the Claude Enterprise Analytics API, model, product and context_window can now be null for data from November 1, 2026 (UTC).",
+      "do": "Update integrations to accept null model, product and context_window values.",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-22-2026"
+    }
+  ],
+  "features": [
+    {
+      "tool": "Claude",
+      "status": "Preview",
+      "icon": "⏯️",
+      "title": "Resumable Messages for long responses",
+      "where": "Claude API and supported cloud providers, including Microsoft Foundry (beta header resumption-2026-10-08)",
+      "try": "Dev: Continue a long response that stops at max_tokens or timeout instead of starting over.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/resumption"
+    }
+  ],
+  "major": [],
+  "followup": [
+    {"cat": "Admin", "title": "Claude Enterprise cost reports now show some costs mid-month (not new charges); request November and December again to refresh saved rows.", "url": "https://platform.claude.com/docs/en/release-notes/overview#december-22-2026"},
+    {"cat": "Admin", "title": "Claude Tag API can now manage Tag Bundle credentials and allowed or blocked domains (Enterprise beta).", "url": "https://platform.claude.com/docs/en/release-notes/overview#december-22-2026"},
+    {"cat": "Industry", "title": "ChatGPT for Financial Services adds GPT-6.3 Astra reasoning, Company Screeners and new data sources.", "url": "https://openai.com/index/chatgpt-financial-services-updates/"},
+    {"cat": "Research", "title": "OpenAI now requires an approved safety case before every research job involving inference can run.", "url": "https://openai.com/index/openai-safety-cases-update/"},
+    {"cat": "Industry", "title": "OpenAI is opening an office in Toronto.", "url": "https://openai.com/index/opening-an-openai-office-in-canada/"}
+  ],
+  "deadlines": [
+    {"d": "2026-12-18", "t": "Kimi K3 and MAI-Code-1.1-Flash (cloud) retired in Copilot"},
+    {"d": "2027-01-04", "t": "Claude Code cloud sessions start ending legacy SSH support on or after this date"},
+    {"d": "2027-01-08", "t": "Claude Opus 4.1 retires in three Amazon Bedrock regions"},
+    {"d": "2027-01-12", "t": "Targeted org model rules removed (Copilot admins)"},
+    {"d": "2027-02-01", "t": "VS Code Local harness removed (February 2027)"}
+  ]
+}
