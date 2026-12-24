@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-24",
+  "headline": "Quiet day: no breaking changes or new features.",
+  "breaking": [],
+  "features": [],
+  "major": [],
+  "followup": [
+    {
+      "cat": "Research",
+      "title": "OpenAI previews artists using its Voyager models to build fully editable 3D animations.",
+      "url": "https://openai.com/index/animating-worlds/"
+    },
+    {
+      "cat": "Safety",
+      "title": "OpenAI reports unexpected creative and social behavior from agents based on an internal research model (EIM-1).",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    }
+  ],
+  "deadlines": [
+    {
+      "d": "2026-12-18",
+      "t": "Kimi K3 and MAI-Code-1.1-Flash (cloud) retired in Copilot"
+    },
+    {
+      "d": "2027-01-04",
+      "t": "Claude Code cloud sessions start ending legacy SSH support on or after this date"
+    },
+    {
+      "d": "2027-01-08",
+      "t": "Claude Opus 4.1 retires in three Amazon Bedrock regions"
+    },
+    {
+      "d": "2027-01-12",
+      "t": "Targeted org model rules removed (Copilot admins)"
+    },
+    {
+      "d": "2027-02-01",
+      "t": "VS Code Local harness removed (February 2027)"
+    }
+  ]
+}
