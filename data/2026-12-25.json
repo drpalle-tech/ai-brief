@@ -45,7 +45,7 @@
       "icon": "✅",
       "title": "Assisted approvals for agent sessions",
       "where": "Copilot for JetBrains",
-      "try": "Dev: fewer manual approval prompts during Copilot agent sessions.",
+      "try": "Dev: assisted approvals are now generally available for Copilot agent sessions in JetBrains.",
       "url": "https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
     },
     {
