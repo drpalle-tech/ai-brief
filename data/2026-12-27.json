@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-27",
+  "headline": "Quiet day: no breaking changes or new features.",
+  "breaking": [],
+  "features": [],
+  "major": [],
+  "followup": [],
+  "deadlines": [
+    {
+      "d": "2027-01-04",
+      "t": "Claude Code cloud sessions start ending legacy SSH support on or after this date"
+    },
+    {
+      "d": "2027-01-08",
+      "t": "Claude Opus 4.1 retires in three Amazon Bedrock regions"
+    },
+    {
+      "d": "2027-01-12",
+      "t": "Targeted org model rules removed (Copilot admins)"
+    },
+    {
+      "d": "2027-02-01",
+      "t": "VS Code Local harness removed (February 2027)"
+    }
+  ]
+}
